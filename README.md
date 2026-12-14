@@ -35,7 +35,9 @@ one draft with all captains, route leaders, route participants, and additional
 participants in Bcc. Templates can specify `cc` and `bcc` as an email address,
 recipient group, or list of these. Supported groups are `sector captains`,
 `route leaders`, `route participants`, `additional participants`, and
-`everyone`. Addresses are deduplicated across To, Cc, and Bcc. No emails are
+`everyone`. A template without `to` creates one draft addressed to the selected
+compiler, with its configured Cc and Bcc recipients. Addresses are deduplicated
+across To, Cc, and Bcc. No emails are
 sent. Addresses listed under `do not email` in the routes JSON are excluded
 from To, Cc, and Bcc, including addresses from an Audubon CSV export. To
 include past participants from an Audubon CSV export, download it from

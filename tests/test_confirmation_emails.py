@@ -282,7 +282,7 @@ def test_announcements_group_recipients_and_preserve_bcc(data):
     draft = BytesParser(policy=policy.default).parsebytes(
         participant_messages[0].as_bytes(policy=policy.SMTP)
     )
-    assert draft["To"] is None
+    assert draft["To"] == "compiler@example.com"
     assert draft["Cc"] is None
     bcc = [
         address.casefold()
@@ -301,6 +301,60 @@ def test_announcements_group_recipients_and_preserve_bcc(data):
         "Dear Participants,\n\nRain date Sunday, December 20, 2026"
     )
     assert body.strip().endswith("Sincerely,\nCompiler\ncompiler@example.com")
+
+
+def test_empty_recipient_group_falls_back_to_compiler(data):
+    for sector in data["sector captains"]:
+        sector["names"] = [
+            {**person, "email": ""}
+            for person in sector["names"]
+        ]
+    for route in data["routes"]:
+        route["leaders"] = [
+            {**person, "email": ""}
+            for person in route["leaders"]
+        ]
+        route["participants"] = [
+            {**person, "email": ""}
+            for person in route.get("participants", [])
+        ]
+    data["additional participants"] = [
+        {**person, "email": ""}
+        for person in data["additional participants"]
+    ]
+
+    _, messages = build_messages(data, "Participant Announcement")
+
+    assert len(messages) == 1
+    assert messages[0]["To"] == "compiler@example.com"
+    assert messages[0]["Cc"] is None
+    assert messages[0]["Bcc"] is None
+
+
+@pytest.mark.parametrize("to", [None, "", []])
+def test_bcc_only_custom_template_creates_one_draft(data, to):
+    template = {
+        "name": "Route Leader Instructions",
+        "bcc": ["route leaders", "COMPILER@example.com"],
+        "subject": "Instructions",
+        "message": "Instructions for {date}",
+    }
+    if to is not None:
+        template["to"] = to
+    data["emails"].append(template)
+    data["do not email"] = [{"email": "another@example.com"}]
+
+    sender, messages = build_messages(data, "Route Leader Instructions")
+
+    assert len(messages) == 1
+    draft = messages[0]
+    assert draft["To"] == sender == "compiler@example.com"
+    assert draft["Bcc"] == "leader@example.com"
+    assert draft["Cc"] is None
+    assert draft.get_content().startswith(
+        "Instructions for Saturday, December 19, 2026"
+    )
+    assert "Route 1" not in draft.get_content()
 
 
 def test_do_not_email_excludes_recipients_from_every_channel(data, tmp_path):
@@ -655,7 +709,9 @@ def test_real_announcement_recipients():
         if person.get("email", "").strip()
     } - excluded_emails
     assert excluded_emails.isdisjoint(actual_captains)
-    _, participant_messages = build_messages(data, "Participant Announcement")
+    sender, participant_messages = build_messages(
+        data, "Participant Announcement"
+    )
     assert len(participant_messages) == 1
     bcc = [
         address.casefold()
@@ -666,7 +722,7 @@ def test_real_announcement_recipients():
     assert set(bcc) == expected
     assert len(bcc) == len(expected)
     assert excluded_emails.isdisjoint(bcc)
-    assert participant_messages[0]["To"] is None
+    assert participant_messages[0]["To"] == sender
 
 
 def test_bcc_only_draft_is_saved_without_printing_recipients(
@@ -696,13 +752,13 @@ def test_bcc_only_draft_is_saved_without_printing_recipients(
         draft = BytesParser(policy=policy.default).parsebytes(
             mailbox.append.call_args.args[3]
         )
-        assert draft["To"] is None
+        assert draft["To"] == "compiler@example.com"
         assert "participant@example.com" in draft["Bcc"]
         smtp = smtp_factory.return_value.__enter__.return_value
         smtp.sendmail.assert_not_called()
         smtp.send_message.assert_not_called()
     assert (
-        capsys.readouterr().out == "Created draft for undisclosed recipients\n"
+        capsys.readouterr().out == "Created draft for compiler@example.com\n"
     )
 
 

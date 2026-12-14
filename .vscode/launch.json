@@ -60,6 +60,18 @@
                 "PYTHONPATH": "${workspaceFolder}/src"
             },
             "console": "integratedTerminal"
-        }
+        },
+        {
+            "name": "Route Leader Instructions",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "cho_cbc_management.generate_confirmation_emails",
+            "args": ["--routes", "2026_routes.json", "--email", "Route Leader Instructions"],
+            "cwd": "${workspaceFolder}",
+            "env": {
+                "PYTHONPATH": "${workspaceFolder}/src"
+            },
+            "console": "integratedTerminal"
+        },
     ]
 }

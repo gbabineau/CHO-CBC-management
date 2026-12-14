@@ -33,6 +33,12 @@
             "bcc": "everyone",
             "subject": "Charlottesville Christmas Bird Count -WITH ATTACHMENT",
             "message": "With attachment this time!\nDear Charlottesville CBC Participant,\nWith Thanksgiving behind us, it's time to get ready for the 2026 Charlottesville Christmas Bird Count being held on {date} with an adverse weather date of {rain date}!\nYou are receiving this email because you have participated in this count in the past. I am the compiler for this year's count. I have already communicated with the sector captains and the route leaders and have confirmations from most of them. The information I have is collected in the attached document. You will see that there are open routes if you would like to lead one. There are also routes where captains have indicated a willingness to have other's join. There are so many ways to help!\n-If you would like to lead an open route, or see any opportunity for a new route, please request that of the sector captain and include me in the email.\n-If you would like to join a route that has a route leader, please contact the route leader.\n-If you would like to watch your bird feeder at home, and your house is in the circle(see link in the document), that is great! Just let me know.\nI hope we can find ways for everyone who wants to participate to participate. PVBC will also be holding a zoom meeting the night of the count which is optional but fun as people share highlights of their day. I will be sending more detailed instructions to route leaders on data submission including the ability (new for this circle) to send your data in via eBird trip report.\n\nPS. If you see errors in the attached document such as a missing or incorrectly described route you have been leading or joining which is not there, please let me know! If you are a sector captain or route leader and I have not recorded your confirmation, please let me know!\nPPS. If you would not like to receive an email from me on this topic, please let me know also (and sorry! the list was generated from what Audubon had from the past)."
+        },
+        {
+            "name": "Route Leader Instructions",
+            "bcc": "route leaders",
+            "subject": "Charlottesville Christmas Bird Count Route Leaders",
+            "message": "Thanks for being willing to lead your route on {date} with an adverse weather date of {rain date}. At this point the weather looks good enough on Saturday. \nI am writing this email to provide you with instructions on submitting your data. \nThere are three ways:\n1.You may submit your data as an eBird trip report. This is ideal if you are already eBirding as it saves you from re-entering data. See https://ebird.org/news/ebirding-on-christmas-bird-counts Add CBC required information (below) in the description of your report.\n2. Download the spreadsheet from Audubon here. https://cbc.audubon.org/en/join/circles/VACA\n3.Use the attached document, similar to what Jenny provided in the past.\nWhichever way you use, if you find a bird considered rare for the count - I will also need a rare bird form, attached.\n\nBirds Rare for the Count\nDouble Crested Cormorant, Rufous Hummingbird, Rusty Blackbird, and any bird not on the form or marked as rare by eBird (if you are using eBird).\n\nYou need to keep track of the following information and provide it with your data\nYour name and email, participants name and email.\nWeather\nStart and end time.\nhours on foot, miles on foot\nhours by car, miles by car\nhours by boat, miles by boat\nNocturnal hours.\n\nThanks again and if you have questions, please let me know!"
         }
     ],
     "sector captains": [
@@ -431,7 +437,7 @@
         },
         {
             "number": 20,
-            "description": "Walk the entire property of Foxhaven Farm.",
+            "description": "Walk the entire property of Foxhaven Farm. Will is happy to have others join.",
             "sectors": [
                 3
             ],
@@ -601,6 +607,20 @@
                     "comment": "Confirmed 2026 participation.",
                     "name": "Rob Trundle",
                     "email": "robtrundle@gmail.com"
+                }
+            ],
+            "participants": []
+        },
+        {
+            "number": 29,
+            "description": "Boar’s Head Inn",
+            "sectors": 3,
+            "notes": "2026 New Route.",
+            "leaders": [
+                {
+                    "comment": "Confirmed 2026 participation.",
+                    "name": "Christine Eagleston",
+                    "email": "Eaglesons@hotmail.com"
                 }
             ],
             "participants": []

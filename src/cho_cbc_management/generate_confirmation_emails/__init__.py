@@ -330,7 +330,8 @@ def build_messages(
         "Captain Announcement",
         "Participant Announcement",
     )
-    if announcement:
+    broadcast = announcement or not template.get("to")
+    if broadcast:
         people = template_recipients(
             data,
             template.get("to"),
@@ -393,7 +394,12 @@ def build_messages(
         to_addresses = [person["email"].strip() for person in people]
         if to_addresses:
             message["To"] = ", ".join(to_addresses)
-        seen_addresses = {address.casefold() for address in to_addresses}
+        else:
+            message["To"] = sender
+        seen_addresses = {
+            address.casefold()
+            for address in (to_addresses or [sender])
+        }
         cc_addresses = []
         for person in copies + template_cc:
             address = person["email"].strip()
@@ -410,11 +416,9 @@ def build_messages(
                 bcc_addresses.append(address)
         if bcc_addresses:
             message["Bcc"] = ", ".join(bcc_addresses)
-        if not (to_addresses or cc_addresses or bcc_addresses):
-            continue
         message["Subject"] = template["subject"]
         paragraphs = []
-        if not announcement:
+        if not broadcast:
             names = [
                 contact_name(person).split(maxsplit=1)[0] for person in people
             ]
