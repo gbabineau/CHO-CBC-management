@@ -62,6 +62,18 @@
             "console": "integratedTerminal"
         },
         {
+            "name": "Zoom link for Charlottesville Christmas Bird Count",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "cho_cbc_management.generate_confirmation_emails",
+            "args": ["--routes", "2026_routes.json", "--email", "Zoom link for Charlottesville Christmas Bird Count", "--participants", "participants-2026-VACA.csv"],
+            "cwd": "${workspaceFolder}",
+            "env": {
+                "PYTHONPATH": "${workspaceFolder}/src"
+            },
+            "console": "integratedTerminal"
+        },
+        {
             "name": "Route Leader Instructions",
             "type": "debugpy",
             "request": "launch",
